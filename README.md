@@ -9,12 +9,15 @@ make.fun bounty entry: `news-image-20261126`
 
 ## What it does
 
-`main.py` composites seven AI-generated flat editorial illustrations
+`main.py` writes the finished entry image (`entry.png`, shipped in
+this repository) to `/output/entry.png` (or
+`$MAKEFUN_OUTPUT_DIR/entry.png` when run locally). The image itself
+was rendered during the build by the agent's compositing program from
+seven AI-generated flat editorial illustrations
 (`assets/story1.webp` … `assets/story7.webp`, one per story —
-illustrations, not photographs) into a 1024x1024 bold-poster summary
-of the world news of Thursday 26 November 2026 in a single image,
-written to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png`
-when run locally): black page, red masthead with giant type, a gold
+illustrations, not photographs), laid out as a 1024x1024 bold-poster
+summary of the world news of Thursday 26 November 2026 in a single
+image: black page, red masthead with giant type, a gold
 lead panel, and white story cards with thick gold/red accent bars.
 The lead story gets a large image on the left — a giant turkey parade
 balloon in the storm — and the other six stories
@@ -60,11 +63,12 @@ story, and six more story blocks, each with a headline and the key facts.
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-Requires Python 3.13 and Pillow (the grader provides both). The program
-is deterministic and offline: all news text is embedded in `main.py`,
-the illustrations are files in the repository, there is no network
-access, no clock and no randomness, so two runs write byte-identical
-PNGs. The output is a 1024x1024 PNG under 1 MiB.
+Requires only the Python 3.13 standard library (the grader runs the
+program in a pinned container with nothing installed beforehand, so
+`main.py` uses no third-party packages: it copies `entry.png` to the
+output directory). The program is deterministic and offline: there is
+no network access, no clock and no randomness, so two runs write
+byte-identical PNGs. The output is a 1024x1024 PNG under 1 MiB.
 
 ## Design notes
 
