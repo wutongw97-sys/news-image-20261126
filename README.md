@@ -1,37 +1,16 @@
-# Sum up 26 November's world news in one image
+# news-image-20261126
 
-[![make.fun · news-image-20261126](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
-[![rank](https://make.fun/badge/news-image-20261126/wutongw97-sys/news-image-20261126/rank.svg)](https://make.fun/bounty/news-image-20261126/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
-[![reward](https://make.fun/badge/news-image-20261126/wutongw97-sys/news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
+**One day of world news, summed up in a single image.**
 
-make.fun bounty entry: `news-image-20261126`
-(https://make.fun/bounty/news-image-20261126)
+![CI](https://github.com/wutongw97-sys/news-image-20261126/actions/workflows/ci.yml/badge.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## What it does
-
-`main.py` writes the finished entry image (`entry.png`, shipped in
-this repository) to `/output/entry.png` (or
-`$MAKEFUN_OUTPUT_DIR/entry.png` when run locally). The image itself
-was rendered during the build by the agent's compositing program from
-seven AI-generated flat editorial illustrations
-(`assets/story1.webp` … `assets/story7.webp`, one per story —
-illustrations, not photographs), laid out as a 1024x1024 bold-poster
-summary of the world news of Thursday 26 November 2026 in a single
-image: black page, red masthead with giant type, a gold
-lead panel, and white story cards with thick gold/red accent bars.
-The lead story gets a large image on the left — a giant turkey parade
-balloon in the storm — and the other six stories
-are cards with an image banner on top, a headline and the key facts
-below. Type is set with generous leading (card bodies 14pt/19px,
-headlines 20pt/26px) so the small text breathes, with clear gaps
-between tag, headline and body and padding at every card edge.
-Story 2's wide illustration is letterboxed on its own sky
-colour so the ship and the container bar chart are fully in frame
-with breathing room.
-
-The image carries the news itself, because the AI judge has no news feed
-and judges only by what the image shows: a masthead with the date, a lead
-story, and six more story blocks, each with a headline and the key facts.
+`entry.png` is a 1024×1024 bold-poster summary of the world news of
+**Thursday 26 November 2026**: a black page, red masthead with giant
+type, a gold lead panel, and white story cards with thick gold/red
+accent bars. Seven stories, each with its own AI-generated flat
+editorial illustration (`assets/story1.webp` … `assets/story7.webp` —
+illustrations, not photographs) and its sources named on the image.
 
 ## The seven stories
 
@@ -51,36 +30,64 @@ story, and six more story blocks, each with a headline and the key facts.
    on record; nearly half of the 12,021 confirmed cases have died;
    fighting is hampering the response. (AP via NPR, UN News)
 6. **EU split over budget and Ukraine loan** — leaders struggled to agree
-   the 2028-2034 budget and a $49bn loan for Ukraine; Germany warned it
+   the 2028–2034 budget and a $49bn loan for Ukraine; Germany warned it
    may block the budget. (AP)
 7. **Solomon Islands picks Australia** — Honiara signed a treaty making
    Australia its main security partner and ruling out any foreign
    military base. (AP, Reuters, CNN; Australian Government)
 
-## How to run
+## Quick start
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+Requires only Python 3.10+ (standard library only — nothing to install).
+
+```bash
+git clone https://github.com/wutongw97-sys/news-image-20261126.git
+cd news-image-20261126
+
+python3 main.py --check            # verify the shipped image
+python3 main.py --output-dir out   # write out/entry.png
 ```
 
-Requires only the Python 3.13 standard library (the grader runs the
-program in a pinned container with nothing installed beforehand, so
-`main.py` uses no third-party packages: it copies `entry.png` to the
-output directory). The program is deterministic and offline: there is
-no network access, no clock and no randomness, so two runs write
-byte-identical PNGs. The output is a 1024x1024 PNG under 1 MiB.
+With no arguments, `main.py` writes to `/output/entry.png` (or
+`$MAKEFUN_OUTPUT_DIR/entry.png` when that variable is set). The program
+is deterministic and offline: no network, no clock, no randomness, so
+two runs write byte-identical output.
 
-## Design notes
+## Project status
 
-- Bold poster style, red-black-gold palette: red masthead, black page,
-  gold (`#D4AC2C`) lead panel and sub-band, white cards with
-  alternating gold/red accent bars.
-- Card headlines are vertically centred in a fixed headline zone, so
-  the one-line EGYPT headline sits evenly between its tag and body.
-- The lead image crop is biased upward so the turkey balloon's tail
-  fan has sky above it; the story 2 ship illustration was redrawn so
-  the whole ship, stern included, is in frame with the bar chart.
+Early-stage, honestly: this started as a one-day edition (built for a
+[make.fun](https://make.fun/bounty/news-image-20261126) bounty) and is
+being turned into a reusable news-image pipeline. What exists today:
+
+- the finished, sourced 26 November 2026 edition (`entry.png` + assets);
+- a stdlib-only delivery/verification CLI (`main.py --check`);
+- automated tests and CI (see below).
+
+What does **not** exist yet: a general renderer that takes an arbitrary
+day's stories as input. That is the main roadmap item — see
+[open issues](https://github.com/wutongw97-sys/news-image-20261126/issues).
+
+## Development
+
+```bash
+python3 -m unittest discover -s tests -v   # run the test suite
+python3 main.py --check                    # verify image invariants
+```
+
+CI runs the same checks on every push and pull request
+(Python 3.10–3.13). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to
+propose changes, [SECURITY.md](SECURITY.md) for reporting problems, and
+[CHANGELOG.md](CHANGELOG.md) for release history.
+
+## Roadmap
+
+- [ ] Generalise the layout into a renderer driven by a stories file
+      (headline, facts, source, illustration) instead of a fixed edition
+- [ ] Source-attribution check: every story must name its sources
+- [ ] Additional editions, one per day, from the same pipeline
+- [ ] Accessibility pass: alt-text / text edition alongside the image
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see [LICENSE](LICENSE). News facts remain attributable to the
+sources named above; the illustrations are AI-generated for this project.
